@@ -23,6 +23,10 @@ public final class RuleRegistry {
             )
     );
 
+    public static final GameRules.Key<GameRules.BooleanValue> UNLOCK_GUN_ATTACHMENTS =
+            GameRules.register("unlockGunAttachments", GameRules.Category.PLAYER,
+                    GameRules.BooleanValue.create(false, RuleRegistry::onLiberateAttachmentChanged));
+
     private RuleRegistry() {
     }
 
@@ -31,6 +35,6 @@ public final class RuleRegistry {
     }
 
     private static void onLiberateAttachmentChanged(MinecraftServer server, GameRules.BooleanValue value) {
-        ServerPolicySync.broadcastLiberateAttachment(server, value.get());
+        server.getPlayerList().getPlayers().forEach(ServerPolicySync::sendLiberateAttachmentState);
     }
 }

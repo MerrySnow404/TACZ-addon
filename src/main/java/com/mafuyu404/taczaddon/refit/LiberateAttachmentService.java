@@ -35,7 +35,7 @@ public final class LiberateAttachmentService {
     public static boolean isEnabled(ServerPlayer player) {
         return player.level()
                 .getGameRules()
-                .getBoolean(RuleRegistry.LIBERATE_ATTACHMENT);
+                .getBoolean(RuleRegistry.LIBERATE_ATTACHMENT) || AttachmentUnlocks.enabled(player);
     }
 
     /**

@@ -1,5 +1,7 @@
 package com.mafuyu404.taczaddon.network;
 
+import com.mafuyu404.taczaddon.refit.AttachmentUnlocks;
+
 import com.mafuyu404.taczaddon.config.CommonConfig;
 import com.mafuyu404.taczaddon.rule.RuleRegistry;
 
@@ -37,7 +39,7 @@ public final class ServerPolicySync {
     ) {
         sendToClient(
                 player,
-                new LiberateAttachmentStatePacket(enabled)
+                new LiberateAttachmentStatePacket(enabled || AttachmentUnlocks.enabled(player), AttachmentUnlocks.enabled(player))
         );
     }
 

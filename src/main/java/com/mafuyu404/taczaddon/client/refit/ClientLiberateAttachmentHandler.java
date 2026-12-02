@@ -12,7 +12,8 @@ public final class ClientLiberateAttachmentHandler {
     private ClientLiberateAttachmentHandler() {
     }
 
-    public static void handle(boolean enabled) {
+    public static void handle(boolean enabled, boolean unlock) {
+        ClientSyncedConfig.unlockAttachments = unlock;
         ClientSyncedConfig.setLiberateAttachment(enabled);
 
         Minecraft minecraft = Minecraft.getInstance();

@@ -145,6 +145,10 @@ public final class GunSmithCraftRequestHandler {
             return;
         }
 
+        if (com.mafuyu404.taczaddon.refit.AttachmentUnlocks.applies(player,
+                recipe.getResultItem(player.level().registryAccess()))) {
+            requestedCount = 1;
+        }
         int craftedExecutions = 0;
         ItemStack outputPerCraft = ItemStack.EMPTY;
         CraftingTransaction.CraftFailure stopReason = null;

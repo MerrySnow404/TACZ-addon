@@ -13,6 +13,7 @@ import net.minecraftforge.api.distmarker.OnlyIn;
 public final class ClientSyncedConfig {
     private static volatile int batchCraftMax = 1;
 
+    public static volatile boolean unlockAttachments;
     private static volatile boolean liberateAttachment = false;
 
     /*
@@ -65,6 +66,7 @@ public final class ClientSyncedConfig {
         batchCraftMax = 1;
         enableShootWhileReloading = false;
         enableFastSwapGun = false;
+        unlockAttachments = false;
         liberateAttachment = false;
     }
 }

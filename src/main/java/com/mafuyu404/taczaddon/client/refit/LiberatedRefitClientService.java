@@ -1,5 +1,7 @@
 package com.mafuyu404.taczaddon.client.refit;
 
+import com.mafuyu404.taczaddon.client.config.ClientSyncedConfig;
+import com.mafuyu404.taczaddon.refit.AttachmentUnlocks;
 import com.mafuyu404.taczaddon.network.LiberateAttachmentInstallPacket;
 import com.mafuyu404.taczaddon.network.NetworkHandler;
 import com.mafuyu404.taczaddon.refit.LiberateAttachmentService;
@@ -53,7 +55,9 @@ public final class LiberatedRefitClientService {
 
         ResourceLocation attachmentId =
                 attachment.getAttachmentId(candidate);
-        if (attachmentId == null) {
+        if (attachmentId == null) return;
+        if (ClientSyncedConfig.unlockAttachments
+                && !AttachmentUnlocks.contains(player.getMainHandItem(), attachmentId)) {
             return;
         }
 

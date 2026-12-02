@@ -8,8 +8,11 @@ import net.minecraft.network.FriendlyByteBuf;
 public final class LiberateAttachmentStatePacket {
     private final boolean enabled;
 
-    public LiberateAttachmentStatePacket(boolean enabled) {
+    public final boolean unlock;
+
+    public LiberateAttachmentStatePacket(boolean enabled, boolean unlock) {
         this.enabled = enabled;
+        this.unlock = unlock;
     }
 
     public static void encode(
@@ -17,13 +20,14 @@ public final class LiberateAttachmentStatePacket {
             FriendlyByteBuf buffer
     ) {
         buffer.writeBoolean(message.enabled);
+        buffer.writeBoolean(message.unlock);
     }
 
     public static LiberateAttachmentStatePacket decode(
             FriendlyByteBuf buffer
     ) {
         return new LiberateAttachmentStatePacket(
-                buffer.readBoolean()
+                buffer.readBoolean(), buffer.readBoolean()
         );
     }
 

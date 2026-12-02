@@ -1,5 +1,7 @@
 package com.mafuyu404.taczaddon.gunsmith;
 
+import com.mafuyu404.taczaddon.refit.AttachmentUnlocks;
+
 import com.mafuyu404.taczaddon.gunsmith.MaterialAllocation.IngredientDemand;
 import com.mafuyu404.taczaddon.gunsmith.MaterialAllocation.SlotCandidate;
 import com.mafuyu404.taczaddon.gunsmith.MaterialAllocation.SlotPlan;
@@ -62,6 +64,10 @@ public final class CraftingTransaction {
                 );
 
         try {
+            ItemStack preview = transaction.createResultStack();
+            if (AttachmentUnlocks.applies(player, preview) && !AttachmentUnlocks.validate(player, preview)) {
+                return CraftResult.fail(CraftFailure.TRANSACTION_FAILED);
+            }
             if (player.isCreative()) {
                 ItemStack result = transaction.createResultStack();
                 if (result.isEmpty()
@@ -681,6 +687,12 @@ public final class CraftingTransaction {
     }
 
     private boolean spawnOutput(ItemStack result) {
+        if (AttachmentUnlocks.applies(player, result)) {
+            if (!AttachmentUnlocks.validate(player, result)) return false;
+            AttachmentUnlocks.grant(player, result);
+            outputSpawned = true;
+            return true;
+        }
         ItemEntity itemEntity = new ItemEntity(
                 this.player.level(),
                 this.player.getX(),

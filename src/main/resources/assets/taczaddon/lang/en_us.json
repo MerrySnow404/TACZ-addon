@@ -1,4 +1,7 @@
 {
+  "taczaddon.unlock.success": "Attachment unlocked",
+  "taczaddon.unlock.hold_gun": "Hold a compatible gun in your main hand",
+  "taczaddon.unlock.duplicate": "Already unlocked for this gun",
   "key.taczaddon.switch_gun.desc": "Quickly Switch Gun",
   "key.categories.taczaddon": "TaCZ addon",
   "gui.taczaddon.gun_smith_table.page_index": "%s (Page-%s/%s)",

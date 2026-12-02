@@ -1,5 +1,7 @@
 package com.mafuyu404.taczaddon.network.server;
 
+import com.mafuyu404.taczaddon.refit.AttachmentUnlocks;
+
 import com.mafuyu404.taczaddon.network.LiberateAttachmentInstallPacket;
 import com.mafuyu404.taczaddon.refit.LiberateAttachmentService;
 import com.mafuyu404.taczaddon.storage.VirtualInventory;
@@ -48,7 +50,8 @@ public final class LiberateAttachmentInstallHandler {
                         player,
                         message.gunSlotIndex()
                 );
-        if (gunStack == null) {
+        if (gunStack == null || (AttachmentUnlocks.enabled(player)
+                && !AttachmentUnlocks.contains(gunStack, message.attachmentId()))) {
             reject(player);
             return;
         }
