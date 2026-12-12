@@ -165,7 +165,7 @@ dependencies {
     runtimeOnly fg.deobf("maven.modrinth:hMlaZH8f:ggHmyFPj")
 
 
-    implementation fg.deobf("curse.maven:timeless-and-classics-zero-1028108:9623132")
+    implementation fg.deobf("curse.maven:timeless-and-classics-zero-1028108:10115732")
     implementation fg.deobf("curse.maven:create-storage-neo-forge-1281770:8712044")
     // Create Storage requires Create 6.0.7+. Release-equivalent development artifacts.
     implementation(fg.deobf("com.simibubi.create:create-1.20.1:6.0.8-289:slim") { transitive = false })
@@ -199,6 +199,13 @@ dependencies {
 
     compileOnly 'org.ow2.asm:asm-tree:9.9.1'
 }
+
+tasks.register('checkTaczCompatibility', JavaExec) {
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.mafuyu404.taczaddon.compat.tacz.TaczCompatibilityCheck'
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+}
+tasks.named('check') { dependsOn 'checkTaczCompatibility' }
 
 tasks.named('processResources', ProcessResources).configure {
     var replaceProperties = [

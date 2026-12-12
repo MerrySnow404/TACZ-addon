@@ -7,26 +7,28 @@ import java.io.InputStreamReader;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.Enumeration;
+import java.util.regex.Pattern;
 
 final class TaczVersionReader {
     private static final String TACZ_CLASS_RESOURCE =
             "com/tacz/guns/api/item/IGun.class";
-    private static final String EXPECTED_VERSION =
-            "1.1.8-hotfix";
-    private static final String HOTFIX2_VERSION = "1.1.8-hotfix2";
+    // Forge ranges can also admit qualifiers such as 1.2.1-beta.
+    // Only select an adapter for release and hotfix builds.
+    private static final Pattern RELEASE_120 = Pattern.compile(
+            "1\\.2\\.[0-9]+(?:-hotfix[0-9]*)?", Pattern.CASE_INSENSITIVE);
+    private static final Pattern HOTFIX_118 = Pattern.compile(
+            "1\\.1\\.8-hotfix[0-9]*", Pattern.CASE_INSENSITIVE);
 
     private TaczVersionReader() {
     }
 
     static TaczCompatibilityProfile profileForVersion(String version) {
-        if (version != null && ("1.2.0".equals(version.trim())
-                || "1.2.0-hotfix".equalsIgnoreCase(version.trim()))) {
+        if (version == null) return TaczCompatibilityProfile.UNKNOWN;
+        String value = version.trim();
+        if (RELEASE_120.matcher(value).matches()) {
             return TaczCompatibilityProfile.TACZ_1_2_0;
         }
-        if (version != null
-                && (EXPECTED_VERSION.equalsIgnoreCase(version.trim())
-                || HOTFIX2_VERSION.equalsIgnoreCase(version.trim()))) {
-            // Both published jars expose the same version-bound Mixin contracts.
+        if (HOTFIX_118.matcher(value).matches()) {
             return TaczCompatibilityProfile.TACZ_1_1_8_HOTFIX;
         }
         return TaczCompatibilityProfile.UNKNOWN;
